@@ -14,7 +14,8 @@ from html import escape
 from pathlib import Path
 
 USER = "gourab026"
-HALF = 410  # two pictures sit side by side on a desktop and stack on a phone
+HALF = 410  # two roadmap pictures sit side by side on a desktop and stack on a phone
+PAIR = 300  # two of these and the press badge share the stats row
 STATES = {"done": "done", "now": "in progress", "next": "next"}
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets"
@@ -120,9 +121,9 @@ def walk(data, t):
 
 
 def figures(items, t):
-    return svg(HALF, 82, "", "".join(
+    return svg(PAIR, 82, "", "".join(
         text(x, 28, value, 28, t["ink"], 600) + text(x, 51, a, 14, t["sub"]) + text(x, 70, b, 14, t["sub"])
-        for x, (value, a, b) in zip((0, HALF // 2), items)))
+        for x, (value, a, b) in zip((0, PAIR // 2), items)))
 
 
 def quests(items, t, last):
