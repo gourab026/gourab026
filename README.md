@@ -5,11 +5,11 @@ Security engineer and founder of Sentrint. I build security tools, Linux softwar
 </p>
 
 <p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/level-dark.svg"><img src="assets/level-light.svg" alt="Level 9 with 919 XP, 81 to level 10" width="410"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/figures-dark.svg"><img src="assets/figures-light.svg" alt="543 contributions in the past year, best streak 8 days, 14 public releases, 32 stars" width="410"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/figures-1-dark.svg"><img src="assets/figures-1-light.svg" alt="543 contributions in the past year, best streak 8 days" width="410"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/figures-2-dark.svg"><img src="assets/figures-2-light.svg" alt="14 public releases, 32 stars" width="410"></picture>
 </p>
 
-<sub>One contribution is 1 XP and one release is 25. Redrawn every day from public GitHub data.</sub>
+<sub>Redrawn every day from public GitHub data.</sub>
 
 ### [Sentrint](https://sentrint.com)
 
@@ -19,6 +19,8 @@ Code your AI writes can pass every test and still leak secrets, leave database r
 <a href="https://sentrint.com/demo"><img src="assets/sentrint-map.webp" alt="A Sentrint risk map: folders and files drawn as a graph, sized by risk, beside a list of the files to fix first" width="49%"></a>
 
 <sub>Python · FastAPI · PostgreSQL · Docker</sub><br><sub>[See a scan](https://sentrint.com/demo) · [How it works](https://sentrint.com/wiki) · [MCP server](https://github.com/Sentrint/sentrint-mcp)</sub>
+
+<a href="https://founderbureau.com"><img src="assets/founder-bureau.svg" alt="Featured in Founder Bureau" width="220"></a>
 
 ### [SFE](https://github.com/gourab026/SFE)
 
@@ -31,29 +33,37 @@ Smart File Explorer, a keyboard-first file manager for Linux. Search in plain wo
 
 ### Robotics
 
-A four-legged, eight-servo robot, built by hand from the open-source [Sesame](https://github.com/dorianborian/sesame-robot) design to learn soldering, electronics and robotics. Next is Bastion, my own armoured body for it, still at the CAD stage.
+The prototype is built: a four-legged, eight-servo robot, made by hand from the open-source [Sesame](https://github.com/dorianborian/sesame-robot) design. The upgrade is Bastion, my own armoured body for it, which is designed in CAD and yet to be built.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/bastion-dark.webp">
   <img src="assets/bastion-light.webp" alt="CAD render of Bastion turning on the spot: a four-legged robot with a dark armoured body, curved leg shields and orange toes" width="480">
 </picture>
 
-<sub>ESP32 · Arduino · FreeCAD · 3D printing</sub>
+<sub>Bastion, the upgrade, as a CAD render</sub><br><sub>ESP32 · Arduino · FreeCAD · 3D printing</sub>
 
 ### Smaller things
 
-<a href="https://github.com/gourab026/field-terminal"><img src="https://raw.githubusercontent.com/gourab026/field-terminal/HEAD/previews/1-dash.png" alt="Field Terminal's dashboard in green on black: battery, CPU, memory, storage, network and top programs" width="49%"></a>
-<a href="https://github.com/gourab026/claude_companion"><img src="https://raw.githubusercontent.com/gourab026/claude_companion/HEAD/marketing/assets/demo.gif" alt="Pip, a purple pixel-art character, talking in a speech bubble" width="42%"></a>
+<table>
+  <tr>
+    <td width="50%" valign="top"><a href="https://github.com/gourab026/field-terminal"><img src="https://raw.githubusercontent.com/gourab026/field-terminal/HEAD/previews/1-dash.png" alt="Field Terminal's dashboard in green on black: battery, CPU, memory, storage, network and top programs" width="100%"></a><br><b><a href="https://github.com/gourab026/field-terminal">Field Terminal</a></b><br>A system monitor and network lab for a handheld game console: battery health, CPU load, Wi-Fi scans and packet capture.<br><sub>Python · pygame · MIT</sub></td>
+    <td width="50%" valign="top"><a href="https://github.com/gourab026/claude_companion"><img src="assets/pip.webp" alt="Pip, a purple pixel-art character, greeting you with a speech bubble and blinking" width="100%"></a><br><b><a href="https://github.com/gourab026/claude_companion">Pip</a></b><br>A pixel-art AI companion for the corner of a Linux desktop. It chats, dances to your music and remembers what you tell it.<br><sub>Python · Claude Code</sub></td>
+  </tr>
+</table>
 
-- [Field Terminal](https://github.com/gourab026/field-terminal): a pocket system monitor and network lab for a handheld game console
-- [Pip](https://github.com/gourab026/claude_companion): a pixel-art AI companion that lives in the corner of a Linux desktop
-- [Notes](https://gourab026.github.io): writing on AI-generated code security, home labs and tooling
+### Writing
+
+- [What the 2026 research actually says about AI-generated code](https://gourab026.github.io/what-the-research-says-about-ai-generated-code-security.html)
+- [Broken access control is still A01, and AI builders made it worse](https://gourab026.github.io/broken-access-control-ai-built-apps.html)
+- [Prompt injection is not a prompt problem](https://gourab026.github.io/prompt-injection-is-not-a-prompt-problem.html)
+
+<sub>[All notes](https://gourab026.github.io)</sub>
 
 ### Quest line
 
 <p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/quests-1-dark.svg"><img src="assets/quests-1-light.svg" alt="Quest line: Sentrint, done. Live since Aug 2026. Robot V01, done. Built by hand. SFE, done. Released Dec 2026." width="410"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/quests-2-dark.svg"><img src="assets/quests-2-light.svg" alt="Quest line: Bastion, in progress. In CAD now. SFE terminal, next. Planned next." width="410"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/quests-1-dark.svg"><img src="assets/quests-1-light.svg" alt="Quest line: Sentrint, done. Live since Aug 2026. Robot prototype, done. Built by hand. SFE, done. Released Dec 2026." width="410"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/quests-2-dark.svg"><img src="assets/quests-2-light.svg" alt="Quest line: Bastion, next. Upgrade, yet to build. SFE terminal, next. Planned." width="410"></picture>
 </p>
 
 <br>

@@ -16,7 +16,6 @@ from pathlib import Path
 USER = "gourab026"
 HALF = 410  # two pictures sit side by side on a desktop and stack on a phone
 STATES = {"done": "done", "now": "in progress", "next": "next"}
-XP_PER_RELEASE = 25  # every public contribution is worth 1 XP
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets"
 FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
@@ -42,38 +41,21 @@ def gql(query, **variables):
 
 
 def fetch():
-    user = gql("""query($u:String!){user(login:$u){createdAt
+    user = gql("""query($u:String!){user(login:$u){
       contributionsCollection{contributionCalendar{totalContributions
         weeks{contributionDays{date contributionCount contributionLevel weekday}}}}
       repositories(first:100,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC){
         nodes{stargazerCount releases{totalCount}}}}}""", u=USER)["user"]
     calendar = user["contributionsCollection"]["contributionCalendar"]
-    now = dt.datetime.now(dt.timezone.utc)
-    start = dt.datetime.fromisoformat(user["createdAt"].replace("Z", "+00:00"))
-    lifetime = 0
-    while start < now:  # the API returns at most one year at a time
-        end = min(start + dt.timedelta(days=364), now)
-        lifetime += gql("""query($u:String!,$a:DateTime!,$b:DateTime!){user(login:$u){
-          contributionsCollection(from:$a,to:$b){contributionCalendar{totalContributions}}}}""",
-                        u=USER, a=start.isoformat(), b=end.isoformat()
-                        )["user"]["contributionsCollection"]["contributionCalendar"]["totalContributions"]
-        start = end + dt.timedelta(days=1)
     best = run = 0
     for week in calendar["weeks"]:
         for day in week["contributionDays"]:
             run = run + 1 if day["contributionCount"] else 0
             best = max(best, run)
     repos = user["repositories"]["nodes"]
-    releases = sum(r["releases"]["totalCount"] for r in repos)
     return {"weeks": calendar["weeks"], "year": calendar["totalContributions"], "streak": best,
-            "releases": releases, "stars": sum(r["stargazerCount"] for r in repos),
-            "xp": lifetime + releases * XP_PER_RELEASE}
-
-
-def level(xp):
-    """Level n starts at 10 * n * n XP. Returns level, XP at its start, XP at the next."""
-    n = int((xp / 10) ** 0.5)
-    return n, 10 * n * n, 10 * (n + 1) ** 2
+            "releases": sum(r["releases"]["totalCount"] for r in repos),
+            "stars": sum(r["stargazerCount"] for r in repos)}
 
 
 def svg(w, h, css, body):
@@ -137,23 +119,10 @@ def walk(data, t):
     return svg(width, height, css, "".join(out) + f'<g class="bot">{robot(t)}</g>')
 
 
-def level_card(data, t):
-    n, low, high = level(data["xp"])
-    fill = round(360 * (data["xp"] - low) / (high - low), 1)
-    css = ('.bar{animation:grow .9s ease-out both}@keyframes grow{from{transform:scaleX(0)}}'
-           '@media (prefers-reduced-motion:reduce){.bar{animation:none}}')
-    return svg(HALF, 82, css, text(0, 28, f"Level {n}", 28, t["ink"], 600)
-               + f'<rect y="44" width="360" height="8" fill="{t["empty"]}"/>'
-               + f'<rect class="bar" y="44" width="{fill}" height="8" fill="{t["accent"]}"/>'
-               + text(0, 74, f'{data["xp"]:,} XP, {high - data["xp"]:,} to level {n + 1}', 14, t["sub"]))
-
-
-def figures(data, t):
-    items = [(0, f'{data["year"]:,}', "contributions", "past year"), (118, data["streak"], "days in a row", "best streak"),
-             (236, data["releases"], "public", "releases"), (330, data["stars"], "stars", "earned")]
+def figures(items, t):
     return svg(HALF, 82, "", "".join(
         text(x, 28, value, 28, t["ink"], 600) + text(x, 51, a, 14, t["sub"]) + text(x, 70, b, 14, t["sub"])
-        for x, value, a, b in items))
+        for x, (value, a, b) in zip((0, HALF // 2), items)))
 
 
 def quests(items, t, last):
@@ -183,25 +152,25 @@ def main():
     if len(items) > 6:
         raise SystemExit("quests.json holds at most 6 steps: the README shows two pictures of three")
     OUT.mkdir(exist_ok=True)
+    numbers = [(f'{data["year"]:,}', "contributions", "past year"), (data["streak"], "days in a row", "best streak"),
+               (data["releases"], "public", "releases"), (data["stars"], "stars", "earned")]
     for theme, t in THEMES.items():
-        for name, picture in {"walk": walk(data, t), "level": level_card(data, t), "figures": figures(data, t),
+        for name, picture in {"walk": walk(data, t), "figures-1": figures(numbers[:2], t), "figures-2": figures(numbers[2:], t),
                               "quests-1": quests(items[:3], t, len(items) <= 3),
                               "quests-2": quests(items[3:], t, True)}.items():
             (OUT / f"{name}-{theme}.svg").write_text(picture)
-    n, _, high = level(data["xp"])
 
     def steps(part):
         return "Quest line: " + " ".join(f'{q["title"]}, {STATES[q["state"]]}. {q["note"]}.' for q in part)
-    alt = {"level": f'Level {n} with {data["xp"]:,} XP, {high - data["xp"]:,} to level {n + 1}',
-           "figures": f'{data["year"]:,} contributions in the past year, best streak {data["streak"]} days, '
-                      f'{data["releases"]} public releases, {data["stars"]} stars',
+    alt = {"figures-1": f'{data["year"]:,} contributions in the past year, best streak {data["streak"]} days',
+           "figures-2": f'{data["releases"]} public releases, {data["stars"]} stars',
            "quests-1": steps(items[:3]), "quests-2": steps(items[3:])}
     readme = ROOT / "README.md"
     page = readme.read_text()
     for name, words in alt.items():  # screen readers get the same numbers as the pictures
         page = re.sub(rf'(src="assets/{name}-light\.svg" alt=")[^"]*', lambda m: m[1] + escape(words), page)
     readme.write_text(page)
-    print({k: v for k, v in data.items() if k != "weeks"}, "level", n)
+    print({k: v for k, v in data.items() if k != "weeks"})
 
 
 if __name__ == "__main__":
