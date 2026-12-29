@@ -2,6 +2,6 @@
   {"title": "Sentrint", "note": "Live since Aug 2026", "state": "done"},
   {"title": "Robot prototype", "note": "Built by hand", "state": "done"},
   {"title": "SFE", "note": "Released Dec 2026", "state": "done"},
-  {"title": "Bastion", "note": "Upgrade, yet to build", "state": "next"},
+  {"title": "Bastion", "note": "Upgrade, not built", "state": "next"},
   {"title": "SFE terminal", "note": "Planned", "state": "next"}
 ]

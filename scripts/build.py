@@ -3,7 +3,7 @@
 
   GITHUB_TOKEN=... python3 scripts/build.py
 
-Edit scripts/quests.json to change the quest line. States: done, now, next.
+Edit scripts/quests.json to change the roadmap. States: done, now, next.
 """
 import datetime as dt
 import json
@@ -161,7 +161,7 @@ def main():
             (OUT / f"{name}-{theme}.svg").write_text(picture)
 
     def steps(part):
-        return "Quest line: " + " ".join(f'{q["title"]}, {STATES[q["state"]]}. {q["note"]}.' for q in part)
+        return "Roadmap: " + " ".join(f'{q["title"]}, {STATES[q["state"]]}. {q["note"]}.' for q in part)
     alt = {"figures-1": f'{data["year"]:,} contributions in the past year, best streak {data["streak"]} days',
            "figures-2": f'{data["releases"]} public releases, {data["stars"]} stars',
            "quests-1": steps(items[:3]), "quests-2": steps(items[3:])}
