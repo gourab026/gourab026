@@ -5,7 +5,7 @@ I'm a security engineer and the founder of Sentrint. I build security tools, Lin
 </p>
 
 <p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/figures-1-dark.svg"><img src="assets/figures-1-light.svg" alt="544 contributions in the past year, best streak 8 days" width="410"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/figures-1-dark.svg"><img src="assets/figures-1-light.svg" alt="545 contributions in the past year, best streak 8 days" width="410"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/figures-2-dark.svg"><img src="assets/figures-2-light.svg" alt="14 public releases, 32 stars" width="410"></picture>
 </p>
 
