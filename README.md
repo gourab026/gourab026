@@ -5,8 +5,8 @@ Security engineer and founder of Sentrint. I build security tools, Linux softwar
 </p>
 
 <p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/level-dark.svg"><img src="assets/level-light.svg" alt="Level 9 with 918 XP, 82 to level 10" width="410"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/figures-dark.svg"><img src="assets/figures-light.svg" alt="542 contributions in the past year, best streak 8 days, 14 public releases, 32 stars" width="410"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/level-dark.svg"><img src="assets/level-light.svg" alt="Level 9 with 919 XP, 81 to level 10" width="410"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/figures-dark.svg"><img src="assets/figures-light.svg" alt="543 contributions in the past year, best streak 8 days, 14 public releases, 32 stars" width="410"></picture>
 </p>
 
 <sub>One contribution is 1 XP and one release is 25. Redrawn every day from public GitHub data.</sub>
